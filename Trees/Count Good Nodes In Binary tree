@@ -1,0 +1,49 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int goodNodes(TreeNode root) {
+        if(root==null) { 
+            return 0;
+        }
+
+        int res = 1;
+        if(root.left != null) { 
+            res =+ goodRec(res, root.val, root.left);
+        }
+
+        if(root.right != null) { 
+            res =+ goodRec(res, root.val, root.right);
+        }
+
+        return res;        
+    }
+
+    private int goodRec(int res, int bigest, TreeNode node) { 
+        if(node.val >= bigest) {
+            res++;
+            bigest = node.val;
+        }
+            if(node.left != null) { 
+            res =+ goodRec(res, bigest, node.left);
+            }
+
+            if(node.right != null) { 
+                res =+ goodRec(res, bigest, node.right);
+            }
+        
+        return res;
+    }
+}
