@@ -1,0 +1,28 @@
+class Solution {
+    public int pathSum(TreeNode root, int targetSum) {
+        if (root == null) {
+            return 0;
+        }
+
+        return recCount(root, targetSum)
+             + pathSum(root.left, targetSum)
+             + pathSum(root.right, targetSum);
+    }
+
+    public int recCount(TreeNode root, long targetSum) {
+        if (root == null) {
+            return 0;
+        }
+
+        int count = 0;
+
+        if (root.val == targetSum) {
+            count++;
+        }
+
+        count += recCount(root.left, targetSum - root.val);
+        count += recCount(root.right, targetSum - root.val);
+
+        return count;
+    }
+}
